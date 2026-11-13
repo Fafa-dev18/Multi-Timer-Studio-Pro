@@ -1,88 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Multi-Timer Studio Pro</title>
-</head>
-<body>
-    <div id="toast-notificacao" class="toast hidden">
-        <span class="toast-icon">⚠️</span>
-        <span id="toast-mensagem">Insira um tempo válido!</span>
-    </div>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-    <header>
-        <div class="header-container">
-            <img src="./Assets/logo.png" alt="Logo" class="logo">
-            <h1 id="main-title">Cronômetro</h1>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="header-top">
+          <span class="brand">Multi-Timer Studio Pro</span>
+          <span id="live-badge" class="live-badge">Pronto</span>
         </div>
-    </header>
 
-    <main>
-        <nav class="tabs">
-            <button id="tab-cronometro" class="tab-btn active">Cronômetro</button>
-            <button id="tab-temporizador" class="tab-btn">Temporizador</button>
-            <button id="tab-alarme" class="tab-btn">Alarme</button>
+        <nav class="mode-selector" aria-label="Modos de tempo">
+          <button type="button" data-mode="cronometro" class="nav-btn active">
+            Cronômetro
+          </button>
+          <button type="button" data-mode="temporizador" class="nav-btn">
+            Temporizador
+          </button>
+          <button type="button" data-mode="alarme" class="nav-btn">
+            Alarme
+          </button>
         </nav>
+      </header>
 
-        <div id="interface-container">
-            <h2 id="tempo-display">00:00:00.00</h2>
-
-            <div id="painel-temporizador" class="panel hidden">
-                <div class="inputs-group">
-                    <input type="number" id="temp-horas" min="0" max="23" placeholder="00">
-                    <span>:</span>
-                    <input type="number" id="temp-minutos" min="0" max="59" placeholder="00">
-                    <span>:</span>
-                    <input type="number" id="temp-segundos" min="0" max="59" placeholder="00">
-                </div>
-            </div>
-
-            <div id="painel-alarme" class="panel hidden">
-                <div class="inputs-group">
-                    <input type="number" id="alarme-hora" min="0" max="23" placeholder="00">
-                    <span>:</span>
-                    <input type="number" id="alarme-minuto" min="0" max="59" placeholder="00">
-                </div>
-                
-                <div class="config-som">
-                    <label for="seletor-som">Som do Alarme:</label>
-                    <select id="seletor-som">
-                        <option value="digital">Bipe Digital</option>
-                        <option value="classico">Alarme Clássico</option>
-                        <option value="suave">Toque Suave</option>
-                    </select>
-                </div>
-                <div id="status-alarme" class="status-text">Nenhum alarme definido</div>
-            </div>
-
-            <div class="controles">
-                <button class="btn btn-primary" id="btn-iniciar">Iniciar</button>
-                <button class="btn btn-danger" id="btn-parar">Parar</button>
-            </div>
-            
-            <div class="controles-secundarios">
-                <button class="btn btn-secondary" id="btn-reiniciar">Reiniciar / Limpar</button>
-                <button class="btn btn-accent hidden" id="btn-volta">Volta (Lap)</button>
-            </div>
-
-            <div id="container-laps" class="laps-container hidden">
-                <div class="laps-header">
-                    <span>Nº</span>
-                    <span>Tempo da Volta</span>
-                    <span>Total Acumulado</span>
-                </div>
-                <ul id="lista-laps"></ul>
-            </div>
+      <section class="stage">
+        <div class="display-wrapper">
+          <h1 id="main-display" aria-live="off">
+            <span id="display-time">00:00:00</span
+            ><span id="display-ms" class="ms">.00</span>
+          </h1>
         </div>
+
+        <div id="input-panel" class="panel hidden">
+          <!-- Configuração do Temporizador -->
+          <div id="timer-inputs" class="timer-setup hidden">
+            <div class="input-group">
+              <label class="time-field">
+                <input
+                  type="number"
+                  id="t-hours"
+                  placeholder="00"
+                  min="0"
+                  max="23"
+                  inputmode="numeric"
+                  aria-label="Horas"
+                />
+                <span class="field-unit">Horas</span>
+              </label>
+              <span class="separator">:</span>
+              <label class="time-field">
+                <input
+                  type="number"
+                  id="t-min"
+                  placeholder="00"
+                  min="0"
+                  max="59"
+                  inputmode="numeric"
+                  aria-label="Minutos"
+                />
+                <span class="field-unit">Min</span>
+              </label>
+              <span class="separator">:</span>
+              <label class="time-field">
+                <input
+                  type="number"
+                  id="t-sec"
+                  placeholder="00"
+                  min="0"
+                  max="59"
+                  inputmode="numeric"
+                  aria-label="Segundos"
+                />
+                <span class="field-unit">Seg</span>
+              </label>
+            </div>
+
+            <div class="preset-row" aria-label="Atalhos rápidos de tempo">
+              <button type="button" class="preset-chip" data-seconds="60">
+                +1 min
+              </button>
+              <button type="button" class="preset-chip" data-seconds="300">
+                +5 min
+              </button>
+              <button type="button" class="preset-chip" data-seconds="900">
+                +15 min
+              </button>
+              <button type="button" class="preset-chip" data-seconds="1500">
+                +25 min
+              </button>
+            </div>
+          </div>
+
+          <!-- Configuração do Alarme -->
+          <div id="alarm-inputs" class="alarm-setup hidden">
+            <div class="input-group">
+              <label class="time-field">
+                <input
+                  type="number"
+                  id="a-hours"
+                  placeholder="07"
+                  min="0"
+                  max="23"
+                  inputmode="numeric"
+                  aria-label="Hora do alarme"
+                />
+                <span class="field-unit">Hora</span>
+              </label>
+              <span class="separator">:</span>
+              <label class="time-field">
+                <input
+                  type="number"
+                  id="a-min"
+                  placeholder="30"
+                  min="0"
+                  max="59"
+                  inputmode="numeric"
+                  aria-label="Minuto do alarme"
+                />
+                <span class="field-unit">Minuto</span>
+              </label>
+            </div>
+
+            <div class="sound-bar">
+              <div class="sound-meta">
+                <span class="sound-label">Toque</span>
+                <select
+                  id="alarm-tone"
+                  class="tone-select"
+                  aria-label="Selecionar toque do alarme"
+                >
+                  <option value="digital">Bipe Digital</option>
+                  <option value="classic">Clássico</option>
+                  <option value="soft">Toque Suave</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                id="btn-preview-sound"
+                class="btn-preview"
+              >
+                Testar som
+              </button>
+            </div>
+
+            <p id="alarm-status" class="status-text">Nenhum alarme ativo</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-section">
+        <div class="action-row">
+          <button type="button" id="btn-toggle" class="btn-main">
+            Iniciar
+          </button>
+          <button type="button" id="btn-lap" class="btn-secondary hidden">
+            Volta
+          </button>
+          <button type="button" id="btn-reset" class="btn-secondary">
+            Resetar
+          </button>
+        </div>
+
+        <footer class="app-footer">
+          <span><kbd>Espaço</kbd> iniciar/pausar</span>
+          <span><kbd>R</kbd> resetar</span>
+        </footer>
+      </section>
+
+      <aside id="laps-container" class="laps-area hidden">
+        <div class="laps-header">
+          <span>Volta</span>
+          <span>Parcial</span>
+          <span>Acumulado</span>
+        </div>
+        <ul id="laps-list"></ul>
+      </aside>
     </main>
 
-    <audio id="alarme-audio" preload="auto" loop></audio>
-
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
