@@ -41,4 +41,4 @@ Uma aplicação web premium, ultra-precisa e moderna que reúne **Cronômetro**,
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/Fafa-dev18/simple-stopwatch.git](https://github.com/Fafa-dev18/simple-stopwatch.git)
+   git clone https://github.com/Fafa-dev18/Multi-Timer-Studio-Pro.git
